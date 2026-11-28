@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080D18" />
+  <meta name="description" content="G‘uzor hududlari bo‘yicha mahalliy blogerlar katalogi: qaysi ijodkor qayer haqida kontent tayyorlashini toping." />
+  <title>G‘uzor blogerlari va hududlar — GUZOR CITY</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/marketplace.css" />
+  <link rel="stylesheet" href="../css/bloggers.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="bloggers-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="GUZOR CITY bosh sahifa"><div class="logo-icon">GC</div><span>GUZOR CITY</span></a>
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="../index.html" class="nav-link">Bosh sahifa</a>
+        <a href="map.html" class="nav-link">Xarita</a>
+        <a href="local-market.html" class="nav-link">Bozorlar</a>
+        <a href="transport.html" class="nav-link">Avto va ijara</a>
+        <a href="bloggers.html" class="nav-link active">Blogerlar</a>
+        <a href="businesses.html" class="nav-link">Bizneslar</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../auth/login.html" class="btn btn-primary btn-sm">Kirish</a>
+        <button class="mobile-menu-btn" type="button" aria-label="Menyuni ochish"></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" aria-label="Mobil navigatsiya">
+    <a href="../index.html" class="nav-link">Bosh sahifa</a>
+    <a href="map.html" class="nav-link">Xarita</a>
+    <a href="local-market.html" class="nav-link">Bozorlar</a>
+    <a href="transport.html" class="nav-link">Avto va ijara</a>
+    <a href="bloggers.html" class="nav-link active">Blogerlar</a>
+    <a href="businesses.html" class="nav-link">Bizneslar</a>
+  </nav>
+
+  <main>
+    <section class="bloggers-hero">
+      <div class="container">
+        <div class="market-breadcrumb"><a href="../index.html">Bosh sahifa</a><span>›</span><span>G‘uzor blogerlari</span></div>
+        <div class="bloggers-hero-grid">
+          <div class="bloggers-hero-copy">
+            <span class="market-eyebrow">MAHALLIY IJODKORLAR KATALOGI</span>
+            <h1>Qaysi bloger<br /><span>qayerda?</span></h1>
+            <p>Hudud va yo‘nalishni tanlab, G‘uzordagi joylar, taomlar, xizmatlar yoki sayohat haqida kontent qiluvchi ijodkorlarni qidiring.</p>
+            <div class="bloggers-hero-actions"><a href="#creators" class="btn btn-primary btn-lg">Blogerlarni topish <span aria-hidden="true">↓</span></a><a href="map.html" class="btn btn-secondary btn-lg">Xaritani ochish <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <aside class="bloggers-feature" aria-label="Blogerlar katalogi qisqacha">
+            <div class="bloggers-feature-head"><span>GUZOR CREATORS / DIRECTORY</span><span>● DEMO</span></div>
+            <h2>Joy + mavzu + ijodkor</h2>
+            <p>O‘zingizga kerakli mahalla yoki kontent turiga mos profilni toping.</p>
+            <div class="bloggers-location-preview"><span>G‘uzor markazi <b>Taom · sayohat</b></span><span>Yangiobod <b>Moda · xizmat</b></span><span>Oqoltin <b>Oila · turmush</b></span></div>
+          </aside>
+        </div>
+        <div class="bloggers-note"><span aria-hidden="true">ⓘ</span><span><strong>Demo profillar:</strong> ismlar, akkauntlar, portretlar, obunachi soni va hududga oid ma’lumotlar namuna uchun. Bular tasdiqlangan mahalliy blogerlar emas va haqiqiy sahifalarga bog‘lanmagan. Haqiqiy ijodkorlarni qo‘shishdan oldin rozilik va ma’lumotlarni tekshirish kerak.</span></div>
+      </div>
+    </section>
+
+    <section class="bloggers-section" id="creators">
+      <div class="container">
+        <div class="bloggers-section-head">
+          <div><span class="market-eyebrow">Hudud bo‘yicha kashf qiling</span><h2>G‘uzor ijodkorlari</h2><p>Profil kartasida bloger qaysi hudud va mavzularda kontent tayyorlashi ko‘rsatilgan. Qidiruv barcha teglarni ham tekshiradi.</p></div>
+          <span class="blogger-count" id="bloggerCount">0 ta demo profil</span>
+        </div>
+        <div class="blogger-toolbar">
+          <label class="market-search"><span aria-hidden="true">⌕</span><input id="bloggerSearch" type="search" placeholder="Bloger, mavzu yoki joy qidirish..." autocomplete="off" /></label>
+          <select class="select" id="bloggerArea" aria-label="Hududni tanlang">
+            <option value="all">Barcha hududlar</option>
+            <option value="G‘uzor markazi">G‘uzor markazi</option>
+            <option value="Yangiobod">Yangiobod</option>
+            <option value="Sanoat hududi">Sanoat hududi</option>
+            <option value="Oqoltin">Oqoltin</option>
+            <option value="G‘uzor tumani">G‘uzor tumani</option>
+          </select>
+          <select class="select" id="bloggerTopic" aria-label="Kontent yo‘nalishini tanlang">
+            <option value="all">Barcha yo‘nalishlar</option>
+            <option value="Taomlar">Taomlar</option>
+            <option value="Sayohat">Sayohat</option>
+            <option value="Moda va go‘zallik">Moda va go‘zallik</option>
+            <option value="Biznes va xizmatlar">Biznes va xizmatlar</option>
+            <option value="Oila va hayot">Oila va hayot</option>
+            <option value="Foto va video">Foto va video</option>
+          </select>
+        </div>
+        <div class="blogger-grid" id="bloggerGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="bloggers-section">
+      <div class="container">
+        <div class="bloggers-cta"><div><span class="market-eyebrow">Mahalliy hamkorlik</span><h2 style="margin-top:9px">Blogermisiz yoki ijodkor qidiryapsizmi?</h2><p>Haqiqiy profil katalogga qo‘shilishidan oldin akkaunt egasi tasdiqlanishi va hudud/mavzu ma’lumotlari tekshirilishi lozim.</p></div><a href="contact.html" class="btn btn-primary">Biz bilan bog‘lanish <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© 2026 GUZOR CITY · Blogerlar demo katalogi</span><a href="about.html">Loyiha haqida</a></div></footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/data/demo-bloggers.js"></script>
+  <script src="../js/bloggers.js"></script>
+  <script>document.querySelector('.mobile-menu-btn').innerHTML = GCHelpers.icon('menu', 22);</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — GUZOR CITY Admin</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    .admin-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:#0A0F1A;border-bottom:1px solid rgba(0,183,255,.12)}
+    .admin-brand{font-weight:800;font-size:1rem;letter-spacing:.03em}
+    .admin-brand span{color:#00B7FF}
+    .chart-box{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;height:320px}
+    .chart-box h3{font-size:.95rem;margin-bottom:16px;color:var(--text-secondary)}
+  </style>
+</head>
+<body class="admin-body">
+  <div class="admin-topbar">
+    <div class="admin-brand"><span>GUZOR</span> CITY · Control Center</div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm text-muted" id="adminName">Admin</span>
+      <a href="../index.html" class="btn btn-ghost btn-sm">Sayt</a>
+      <button class="btn btn-secondary btn-sm" id="logoutBtn">Chiqish</button>
+    </div>
+  </div>
+
+  <div class="dashboard-layout admin-layout">
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link active">📊 Dashboard</a>
+        <div class="sidebar-section">Kontent</div>
+        <a href="businesses.html" class="sidebar-link">🏢 Bizneslar</a>
+        <a href="news.html" class="sidebar-link">📰 Yangiliklar</a>
+        <a href="announcements.html" class="sidebar-link">📋 E'lonlar</a>
+        <a href="users.html" class="sidebar-link">👥 Foydalanuvchilar</a>
+        <div class="sidebar-section">Tizim</div>
+        <a href="activity.html" class="sidebar-link">📜 Faollik logi</a>
+        <a href="../index.html" class="sidebar-link">← Asosiy sayt</a>
+      </nav>
+    </aside>
+
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="text-sm text-muted" style="margin-top:4px">Real-time demo statistika · LocalStorage</p>
+        </div>
+        <span class="badge" style="background:rgba(0,183,255,.15);color:#00B7FF">LIVE</span>
+      </div>
+
+      <div class="admin-stat-grid" id="statGrid"></div>
+
+      <div class="grid grid-2" style="margin-top:24px;gap:20px">
+        <div class="chart-box">
+          <h3>Kategoriyalar bo'yicha bizneslar</h3>
+          <canvas id="catChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Kontent taqsimoti</h3>
+          <canvas id="contentChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:20px;gap:20px">
+        <div class="dashboard-card">
+          <div class="dashboard-card-header"><h3>So'nggi faollik</h3></div>
+          <div class="dashboard-card-body" id="activityList"></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <h3>Kutilayotgan bizneslar</h3>
+            <a href="businesses.html" class="btn btn-ghost btn-sm">Barchasi</a>
+          </div>
+          <div class="dashboard-card-body">
+            <table class="data-table">
+              <thead><tr><th>Nomi</th><th>Status</th><th></th></tr></thead>
+              <tbody id="pendingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/open-now.js"></script>
+  <script src="../js/data/demo-businesses.js"></script>
+  <script src="../js/data/demo-news.js"></script>
+  <script src="../js/data/demo-announcements.js"></script>
+  <script src="../js/admin/admin-store.js"></script>
+  <script>
+    if (!GCAuth.requireAdmin()) throw new Error('auth');
+    GCAdminStore.init();
+    const user = GCAuth.getUser();
+    document.getElementById('adminName').textContent = user.name || user.username || 'Admin';
+    document.getElementById('logoutBtn').onclick = () => GCAuth.logout();
+
+    const stats = GCAdminStore.getStats();
+    document.getElementById('statGrid').innerHTML = `
+      <div class="admin-stat"><div class="admin-stat-value">${stats.totalBusinesses}</div><div class="admin-stat-label">Bizneslar</div></div>
+      <div class="admin-stat"><div class="admin-stat-value">${stats.verified}</div><div class="admin-stat-label">Tasdiqlangan</div></div>
+      <div class="admin-stat"><div class="admin-stat-value">${stats.pending}</div><div class="admin-stat-label">Kutilmoqda</div></div>
+      <div class="admin-stat"><div class="admin-stat-value">${stats.openNow}</div><div class="admin-stat-label">Hozir ochiq</div></div>
+      <div class="admin-stat"><div class="admin-stat-value">${stats.totalNews}</div><div class="admin-stat-label">Yangiliklar</div></div>
+      <div class="admin-stat"><div class="admin-stat-value">${stats.totalAnnouncements}</div><div class="admin-stat-label">E'lonlar</div></div>
+      <div class="admin-stat"><div class="admin-stat-value">${stats.totalUsers}</div><div class="admin-stat-label">Foydalanuvchilar</div></div>
+    `;
+
+    // Category chart
+    const catLabels = Object.keys(stats.byCategory);
+    const catData = Object.values(stats.byCategory);
+    new Chart(document.getElementById('catChart'), {
+      type: 'bar',
+      data: {
+        labels: catLabels,
+        datasets: [{
+          label: 'Bizneslar',
+          data: catData,
+          backgroundColor: 'rgba(0, 183, 255, 0.6)',
+          borderColor: '#00B7FF',
+          borderWidth: 1,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#91A2BB', maxRotation: 45 }, grid: { color: 'rgba(145,162,187,0.08)' } },
+          y: { ticks: { color: '#91A2BB' }, grid: { color: 'rgba(145,162,187,0.08)' }, beginAtZero: true }
+        }
+      }
+    });
+
+    // Content pie
+    new Chart(document.getElementById('contentChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Bizneslar', 'Yangiliklar', "E'lonlar", 'Foydalanuvchilar'],
+        datasets: [{
+          data: [stats.totalBusinesses, stats.totalNews, stats.totalAnnouncements, stats.totalUsers],
+          backgroundColor: ['#2583FF', '#00B7FF', '#20C982', '#FFB547'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#91A2BB', padding: 16 } }
+        }
+      }
+    });
+
+    // Activity
+    const actEl = document.getElementById('activityList');
+    GCAdminStore.getActivity().slice(0, 8).forEach((a) => {
+      const color = a.type === 'success' ? 'green' : a.type === 'danger' ? 'red' : a.type === 'warning' ? 'orange' : 'blue';
+      actEl.innerHTML += `<div class="activity-item"><div class="activity-dot ${color}"></div><div><div class="text-sm">${GCHelpers.escapeHtml(a.message)}</div><div class="text-xs text-muted">${GCHelpers.formatDateTime(a.time)}</div></div></div>`;
+    });
+
+    // Pending
+    const pending = GCAdminStore.getBusinesses().filter((b) => b.verificationStatus !== 'VERIFIED').slice(0, 6);
+    const pt = document.getElementById('pendingTable');
+    if (pending.length === 0) {
+      pt.innerHTML = '<tr><td colspan="3" class="text-secondary text-sm">Kutilayotgan yo\'q</td></tr>';
+    } else {
+      pending.forEach((b) => {
+        pt.innerHTML += `<tr>
+          <td class="font-medium">${GCHelpers.escapeHtml(b.name)}</td>
+          <td><span class="badge status-pending">${b.verificationStatus}</span></td>
+          <td><button class="btn btn-secondary btn-sm" onclick="verifyBiz('${b.id}')">Tasdiqlash</button></td>
+        </tr>`;
+      });
+    }
+
+    window.verifyBiz = function (id) {
+      GCAdminStore.verifyBusiness(id, 'VERIFIED');
+      GCHelpers.toast('Biznes tasdiqlandi', 'success');
+      setTimeout(() => location.reload(), 600);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bizneslar — Admin — GUZOR CITY</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .admin-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:#0A0F1A;border-bottom:1px solid rgba(0,183,255,.12)}
+    .admin-brand{font-weight:800}.admin-brand span{color:#00B7FF}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+    .toolbar .input{max-width:260px;padding:10px 14px}
+  </style>
+</head>
+<body class="admin-body">
+  <div class="admin-topbar">
+    <div class="admin-brand"><span>GUZOR</span> CITY · Admin</div>
+    <div class="flex gap-2">
+      <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+      <button class="btn btn-secondary btn-sm" id="logoutBtn">Chiqish</button>
+    </div>
+  </div>
+  <div class="dashboard-layout admin-layout">
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="businesses.html" class="sidebar-link active">🏢 Bizneslar</a>
+        <a href="news.html" class="sidebar-link">📰 Yangiliklar</a>
+        <a href="announcements.html" class="sidebar-link">📋 E'lonlar</a>
+        <a href="users.html" class="sidebar-link">👥 Foydalanuvchilar</a>
+        <a href="activity.html" class="sidebar-link">📜 Faollik</a>
+        <a href="../index.html" class="sidebar-link">← Sayt</a>
+      </nav>
+    </aside>
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h1>Bizneslar boshqaruvi</h1>
+        <button class="btn btn-primary" id="btnAdd">+ Yangi biznes</button>
+      </div>
+      <div class="toolbar">
+        <input type="search" class="input" id="search" placeholder="Qidirish..." />
+        <select class="select" id="filterStatus" style="width:auto;min-width:150px">
+          <option value="">Barcha status</option>
+          <option value="VERIFIED">Tasdiqlangan</option>
+          <option value="PENDING">Kutilmoqda</option>
+          <option value="UNVERIFIED">Tasdiqlanmagan</option>
+          <option value="REJECTED">Rad etilgan</option>
+        </select>
+        <span class="text-sm text-muted" id="countLabel"></span>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nomi</th>
+              <th>Kategoriya</th>
+              <th>Mahalla</th>
+              <th>Telefon</th>
+              <th>Status</th>
+              <th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Add/Edit -->
+  <div class="modal-overlay" id="bizModal">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-header">
+        <h3 id="modalTitle">Yangi biznes</h3>
+        <button class="btn btn-ghost btn-icon" id="modalClose" type="button">✕</button>
+      </div>
+      <form id="bizForm">
+        <div class="modal-body">
+          <input type="hidden" id="bizId" />
+          <div class="form-group">
+            <label class="label">Nomi *</label>
+            <input class="input" id="bizName" required />
+          </div>
+          <div class="grid grid-2" style="gap:12px">
+            <div class="form-group">
+              <label class="label">Kategoriya</label>
+              <select class="select" id="bizCategory">
+                <option value="supermarket">Supermarket</option>
+                <option value="pharmacy">Dorixona</option>
+                <option value="restaurant">Restoran</option>
+                <option value="cafe">Kafe</option>
+                <option value="autoservice">Avtoservis</option>
+                <option value="fuel">Yoqilg'i</option>
+                <option value="bank">Bank</option>
+                <option value="beauty">Go'zallik</option>
+                <option value="shop">Do'kon</option>
+                <option value="service">Xizmat</option>
+                <option value="education">Ta'lim</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label">Mahalla</label>
+              <input class="input" id="bizMahalla" placeholder="Markaz" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">Manzil</label>
+            <input class="input" id="bizAddress" />
+          </div>
+          <div class="form-group">
+            <label class="label">Telefon</label>
+            <input class="input" id="bizPhone" placeholder="+998 90 000 0000" />
+          </div>
+          <div class="form-group">
+            <label class="label">Tavsif</label>
+            <textarea class="textarea" id="bizDesc" rows="3"></textarea>
+          </div>
+          <div class="grid grid-2" style="gap:12px">
+            <div class="form-group">
+              <label class="label">Latitude</label>
+              <input class="input" id="bizLat" type="number" step="any" placeholder="38.6205" />
+            </div>
+            <div class="form-group">
+              <label class="label">Longitude</label>
+              <input class="input" id="bizLng" type="number" step="any" placeholder="66.2481" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">Status</label>
+            <select class="select" id="bizStatus">
+              <option value="PENDING">PENDING</option>
+              <option value="VERIFIED">VERIFIED</option>
+              <option value="UNVERIFIED">UNVERIFIED</option>
+              <option value="REJECTED">REJECTED</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" id="biz24" /> 24/7 ochiq
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="modalCancel">Bekor</button>
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/data/demo-businesses.js"></script>
+  <script src="../js/data/demo-news.js"></script>
+  <script src="../js/data/demo-announcements.js"></script>
+  <script src="../js/admin/admin-store.js"></script>
+  <script>
+    if (!GCAuth.requireAdmin()) throw new Error('auth');
+    GCAdminStore.init();
+    document.getElementById('logoutBtn').onclick = () => GCAuth.logout();
+
+    const catLabels = {
+      supermarket: 'Supermarket', pharmacy: 'Dorixona', restaurant: 'Restoran',
+      cafe: 'Kafe', autoservice: 'Avtoservis', fuel: "Yoqilg'i", bank: 'Bank',
+      beauty: "Go'zallik", shop: "Do'kon", service: 'Xizmat', education: "Ta'lim"
+    };
+
+    function render() {
+      let list = GCAdminStore.getBusinesses();
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const st = document.getElementById('filterStatus').value;
+      if (q) list = list.filter((b) => (b.name + ' ' + (b.address||'') + ' ' + (b.mahalla||'')).toLowerCase().includes(q));
+      if (st) list = list.filter((b) => b.verificationStatus === st);
+      document.getElementById('countLabel').textContent = list.length + " ta yozuv";
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+      list.forEach((b) => {
+        const badgeClass = b.verificationStatus === 'VERIFIED' ? 'status-verified' : b.verificationStatus === 'REJECTED' ? 'status-rejected' : 'status-pending';
+        tbody.innerHTML += `<tr>
+          <td class="font-medium">${GCHelpers.escapeHtml(b.name)}</td>
+          <td class="text-sm">${GCHelpers.escapeHtml(b.categoryLabel || catLabels[b.category] || b.category || '')}</td>
+          <td class="text-sm">${GCHelpers.escapeHtml(b.mahalla || '—')}</td>
+          <td class="text-sm">${GCHelpers.escapeHtml(b.phone || '—')}</td>
+          <td><span class="badge ${badgeClass}">${b.verificationStatus}</span></td>
+          <td class="admin-actions">
+            <button class="btn btn-secondary btn-sm" onclick="editBiz('${b.id}')">Tahrirlash</button>
+            ${b.verificationStatus !== 'VERIFIED' ? `<button class="btn btn-primary btn-sm" onclick="verifyBiz('${b.id}')">✓</button>` : ''}
+            <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="delBiz('${b.id}')">O'chirish</button>
+          </td>
+        </tr>`;
+      });
+    }
+
+    function openModal(edit) {
+      document.getElementById('bizModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modalTitle').textContent = edit ? 'Biznesni tahrirlash' : 'Yangi biznes';
+    }
+    function closeModal() {
+      document.getElementById('bizModal').classList.remove('active');
+      document.body.style.overflow = '';
+      document.getElementById('bizForm').reset();
+      document.getElementById('bizId').value = '';
+    }
+
+    document.getElementById('btnAdd').onclick = () => openModal(false);
+    document.getElementById('modalClose').onclick = closeModal;
+    document.getElementById('modalCancel').onclick = closeModal;
+
+    document.getElementById('bizForm').onsubmit = function (e) {
+      e.preventDefault();
+      const id = document.getElementById('bizId').value;
+      const cat = document.getElementById('bizCategory').value;
+      const data = {
+        name: document.getElementById('bizName').value.trim(),
+        category: cat,
+        categoryLabel: catLabels[cat] || cat,
+        mahalla: document.getElementById('bizMahalla').value.trim(),
+        address: document.getElementById('bizAddress').value.trim(),
+        phone: document.getElementById('bizPhone').value.trim(),
+        description: document.getElementById('bizDesc').value.trim(),
+        latitude: parseFloat(document.getElementById('bizLat').value) || 38.6205,
+        longitude: parseFloat(document.getElementById('bizLng').value) || 66.2481,
+        verificationStatus: document.getElementById('bizStatus').value,
+        verified: document.getElementById('bizStatus').value === 'VERIFIED',
+        is24_7: document.getElementById('biz24').checked
+      };
+      if (id) {
+        GCAdminStore.updateBusiness(id, data);
+        GCHelpers.toast('Yangilandi', 'success');
+      } else {
+        GCAdminStore.addBusiness(data);
+        GCHelpers.toast("Qo'shildi", 'success');
+      }
+      closeModal();
+      render();
+    };
+
+    window.editBiz = function (id) {
+      const b = GCAdminStore.getBusinesses().find((x) => x.id === id);
+      if (!b) return;
+      document.getElementById('bizId').value = b.id;
+      document.getElementById('bizName').value = b.name || '';
+      document.getElementById('bizCategory').value = b.category || 'shop';
+      document.getElementById('bizMahalla').value = b.mahalla || '';
+      document.getElementById('bizAddress').value = b.address || '';
+      document.getElementById('bizPhone').value = b.phone || '';
+      document.getElementById('bizDesc').value = b.description || '';
+      document.getElementById('bizLat').value = b.latitude || '';
+      document.getElementById('bizLng').value = b.longitude || '';
+      document.getElementById('bizStatus').value = b.verificationStatus || 'PENDING';
+      document.getElementById('biz24').checked = !!b.is24_7;
+      openModal(true);
+    };
+
+    window.verifyBiz = function (id) {
+      GCAdminStore.verifyBusiness(id, 'VERIFIED');
+      GCHelpers.toast('Tasdiqlandi', 'success');
+      render();
+    };
+
+    window.delBiz = function (id) {
+      if (!confirm("Bu biznesni o'chirishni xohlaysizmi?")) return;
+      GCAdminStore.deleteBusiness(id);
+      GCHelpers.toast("O'chirildi", 'success');
+      render();
+    };
+
+    document.getElementById('search').oninput = GCHelpers.debounce(render, 200);
+    document.getElementById('filterStatus').onchange = render;
+    render();
+  </script>
+</body>
+</html>

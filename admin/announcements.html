@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E'lonlar — Admin</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>.admin-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:#0A0F1A;border-bottom:1px solid rgba(0,183,255,.12)}.admin-brand{font-weight:800}.admin-brand span{color:#00B7FF}</style>
+</head>
+<body class="admin-body">
+  <div class="admin-topbar">
+    <div class="admin-brand"><span>GUZOR</span> CITY · Admin</div>
+    <div class="flex gap-2"><a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a><button class="btn btn-secondary btn-sm" id="logoutBtn">Chiqish</button></div>
+  </div>
+  <div class="dashboard-layout admin-layout">
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="businesses.html" class="sidebar-link">🏢 Bizneslar</a>
+        <a href="news.html" class="sidebar-link">📰 Yangiliklar</a>
+        <a href="announcements.html" class="sidebar-link active">📋 E'lonlar</a>
+        <a href="users.html" class="sidebar-link">👥 Foydalanuvchilar</a>
+        <a href="activity.html" class="sidebar-link">📜 Faollik</a>
+      </nav>
+    </aside>
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h1>E'lonlar</h1>
+        <button class="btn btn-primary" id="btnAdd">+ E'lon</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Sarlavha</th><th>Kategoriya</th><th>Narx</th><th>Sana</th><th>Amallar</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-header"><h3>Yangi e'lon</h3><button type="button" class="btn btn-ghost" id="closeM">✕</button></div>
+      <form id="form">
+        <div class="modal-body">
+          <div class="form-group"><label class="label">Sarlavha *</label><input class="input" id="title" required /></div>
+          <div class="form-group"><label class="label">Tavsif</label><textarea class="textarea" id="desc" rows="3"></textarea></div>
+          <div class="grid grid-2" style="gap:12px">
+            <div class="form-group"><label class="label">Kategoriya</label>
+              <select class="select" id="category">
+                <option value="electronics">Elektronika</option>
+                <option value="rent">Ijara</option>
+                <option value="job">Ish</option>
+                <option value="auto">Avtomobil</option>
+                <option value="other">Boshqa</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="label">Narx (so'm)</label><input class="input" id="price" type="number" /></div>
+          </div>
+          <div class="form-group"><label class="label">Mahalla</label><input class="input" id="mahalla" /></div>
+          <div class="form-group"><label class="label">Telefon</label><input class="input" id="phone" /></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelM">Bekor</button>
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/data/demo-announcements.js"></script>
+  <script src="../js/data/demo-businesses.js"></script>
+  <script src="../js/data/demo-news.js"></script>
+  <script src="../js/admin/admin-store.js"></script>
+  <script>
+    if(!GCAuth.requireAdmin())throw 0;
+    GCAdminStore.init();
+    document.getElementById('logoutBtn').onclick=()=>GCAuth.logout();
+    const catL={electronics:'Elektronika',rent:'Ijara',job:'Ish',auto:'Avtomobil',other:'Boshqa'};
+    function render(){
+      const tbody=document.getElementById('tbody');tbody.innerHTML='';
+      GCAdminStore.getAnnouncements().forEach(a=>{
+        tbody.innerHTML+=`<tr>
+          <td class="font-medium">${GCHelpers.escapeHtml(a.title)}</td>
+          <td>${GCHelpers.escapeHtml(a.categoryLabel||catL[a.category]||'')}</td>
+          <td>${a.price?a.price.toLocaleString()+' so\'m':'—'}</td>
+          <td class="text-sm text-muted">${GCHelpers.formatDate(a.createdAt)}</td>
+          <td><button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="delA('${a.id}')">O'chirish</button></td>
+        </tr>`;
+      });
+    }
+    function openM(){document.getElementById('modal').classList.add('active');document.body.style.overflow='hidden'}
+    function closeM(){document.getElementById('modal').classList.remove('active');document.body.style.overflow='';document.getElementById('form').reset()}
+    document.getElementById('btnAdd').onclick=openM;
+    document.getElementById('closeM').onclick=closeM;
+    document.getElementById('cancelM').onclick=closeM;
+    document.getElementById('form').onsubmit=function(e){
+      e.preventDefault();
+      const cat=document.getElementById('category').value;
+      const price=document.getElementById('price').value;
+      GCAdminStore.addAnnouncement({
+        title:document.getElementById('title').value.trim(),
+        description:document.getElementById('desc').value.trim(),
+        category:cat,categoryLabel:catL[cat]||cat,
+        price:price?Number(price):null,
+        mahalla:document.getElementById('mahalla').value.trim(),
+        phone:document.getElementById('phone').value.trim()
+      });
+      GCHelpers.toast("Qo'shildi",'success');closeM();render();
+    };
+    window.delA=function(id){if(!confirm("O'chirish?"))return;GCAdminStore.deleteAnnouncement(id);GCHelpers.toast("O'chirildi",'success');render()};
+    render();
+  </script>
+</body>
+</html>

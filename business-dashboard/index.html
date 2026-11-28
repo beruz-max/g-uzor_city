@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biznes kabineti — GUZOR CITY</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><div class="logo-icon">GC</div><span>GUZOR CITY</span></a>
+      <div class="header-actions">
+        <span class="text-sm" data-user-name></span>
+        <button class="btn btn-ghost btn-sm" data-logout>Chiqish</button>
+      </div>
+    </div>
+  </header>
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link active">Dashboard</a>
+        <a href="#" class="sidebar-link" onclick="GCHelpers.toast('Demo: tahrirlash backend bilan ishlaydi','info')">Biznesni tahrirlash</a>
+        <a href="#" class="sidebar-link" onclick="GCHelpers.toast('Demo: ish vaqti','info')">Ish vaqti</a>
+        <a href="#" class="sidebar-link" onclick="GCHelpers.toast('Demo: mahsulotlar','info')">Mahsulotlar</a>
+        <a href="../index.html" class="sidebar-link">← Sayt</a>
+      </nav>
+    </aside>
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h1>Biznes kabineti</h1>
+        <span class="badge badge-warning">DEMO</span>
+      </div>
+      <div class="card" style="padding:24px;margin-bottom:24px">
+        <p class="text-secondary">Demo rejimda biznes ma'lumotlari LocalStorage orqali ko'rsatiladi. Productionda REST API va server-side verification ishlatiladi.</p>
+        <p class="text-sm text-muted" style="margin-top:12px">Biznesingiz tasdiqlanmaguncha VERIFIED belgisi ko'rsatilmaydi.</p>
+      </div>
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-card-icon blue">👁</div>
+          <div><div class="stat-card-value">0</div><div class="stat-card-label">Ko'rishlar (demo)</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon green">★</div>
+          <div><div class="stat-card-value">—</div><div class="stat-card-label">Reyting</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    if (!GCAuth.requireAuth()) {}
+    const u = GCAuth.getUser();
+    document.querySelectorAll('[data-user-name]').forEach((el) => el.textContent = u?.name || 'Owner');
+    document.querySelectorAll('[data-logout]').forEach((b) => b.addEventListener('click', () => GCAuth.logout()));
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — GUZOR CITY</title>
+  <script>
+    // /admin → login or dashboard
+    (function () {
+      try {
+        const raw = localStorage.getItem('gc_user');
+        const user = raw ? JSON.parse(raw) : null;
+        if (user && (user.role === 'admin' || user.role === 'super_admin')) {
+          window.location.replace('dashboard.html');
+        } else {
+          window.location.replace('login.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</head>
+<body style="background:#060A12;color:#91A2BB;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh">
+  <p>Admin panelga yo'naltirilmoqda...</p>
+</body>
+</html>

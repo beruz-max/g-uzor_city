@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080D18" />
+  <title>Ma’lumot — GUZOR CITY</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/marketplace.css" />
+  <link rel="stylesheet" href="../css/bloggers.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="marketplace-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="GUZOR CITY bosh sahifa"><div class="logo-icon">GC</div><span>GUZOR CITY</span></a>
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="../index.html" class="nav-link">Bosh sahifa</a>
+        <a href="local-market.html" class="nav-link">Bozorlar</a>
+        <a href="transport.html" class="nav-link">Avto va ijara</a>
+        <a href="bloggers.html" class="nav-link">Blogerlar</a>
+        <a href="businesses.html" class="nav-link">Bizneslar</a>
+      </nav>
+      <div class="header-actions"><a href="../auth/login.html" class="btn btn-primary btn-sm">Kirish</a><button class="mobile-menu-btn" type="button" aria-label="Menyuni ochish"></button></div>
+    </div>
+  </header>
+  <nav class="mobile-nav" aria-label="Mobil navigatsiya">
+    <a href="../index.html" class="nav-link">Bosh sahifa</a><a href="local-market.html" class="nav-link">Bozorlar</a><a href="transport.html" class="nav-link">Avto va ijara</a><a href="bloggers.html" class="nav-link">Blogerlar</a><a href="businesses.html" class="nav-link">Bizneslar</a>
+  </nav>
+  <main class="page-main">
+    <section class="market-section">
+      <div class="container" id="listingDetail"><div class="empty-state">Ma’lumot yuklanmoqda...</div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© 2026 GUZOR CITY · Demo katalog</span><a href="../index.html">Bosh sahifa</a></div></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/data/marketplace.js"></script>
+  <script src="../js/data/demo-bloggers.js"></script>
+  <script src="../js/data/demo-news.js"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const type = params.get('type');
+      const id = params.get('id');
+      const content = document.getElementById('listingDetail');
+      const safe = GCHelpers.escapeHtml;
+      let item;
+      let image = '';
+      let title = '';
+      let eyebrow = '';
+      let description = '';
+      let facts = [];
+      let backLink = 'local-market.html';
+      let backLabel = 'Bozor katalogiga qaytish';
+      let actionLabel = 'Admin panelga o‘tish';
+
+      if (type === 'vehicle') {
+        item = (window.GC_MARKETPLACE?.vehicles || []).find((entry) => entry.id === id);
+        if (item) {
+          title = item.make;
+          image = item.image;
+          eyebrow = `AVTOMOBIL · ${item.kind} · DEMO`;
+          description = item.description;
+          facts = [['E’lon turi', item.kind], ['Ishlab chiqarilgan yil', item.year], ['Narx', `${new Intl.NumberFormat('uz-UZ').format(item.price)} ${item.unit}`], ['Yoqilg‘i', item.fuel], ['Uzatma', item.transmission], ['Holati', item.condition]];
+          backLink = `transport.html?type=${encodeURIComponent(item.kind)}#vehicles`;
+          backLabel = 'Avto e’lonlarga qaytish';
+          actionLabel = 'So‘rov uchun admin panel';
+        }
+      } else if (type === 'market') {
+        item = (window.GC_MARKETPLACE?.markets || [])[Number(id)];
+        if (item) {
+          title = item.name;
+          image = item.image;
+          eyebrow = `${item.type} · NAMUNA`;
+          description = item.description;
+          facts = [['Hudud', item.area], ['Ish vaqti', item.hours], ['Yo‘nalishlar', item.tags.join(', ')]];
+          backLink = 'local-market.html#markets';
+          backLabel = 'Bozorlar ro‘yxatiga qaytish';
+        }
+      } else if (type === 'product') {
+        item = (window.GC_MARKETPLACE?.products || [])[Number(id)];
+        if (item) {
+          title = item.name;
+          image = item.image;
+          eyebrow = `${item.category} · NAMUNAVIY NARX`;
+          description = `${item.note}. Narx bozor, mavsum, mahsulot sifati va sotuvchiga qarab farq qilishi mumkin.`;
+          facts = [['Mahsulot', item.name], ['Toifa', item.category], ['Namunaviy narx', `${new Intl.NumberFormat('uz-UZ').format(item.price)} so‘m ${item.unit}`], ['Eslatma', 'Demo qiymat, haqiqiy bozor narxi emas']];
+          backLink = 'local-market.html#prices';
+          backLabel = 'Mahsulotlar ro‘yxatiga qaytish';
+        }
+      } else if (type === 'blogger') {
+        item = (window.DEMO_BLOGGERS || []).find((entry) => entry.id === id);
+        if (item) {
+          title = item.name;
+          image = item.image;
+          eyebrow = `${item.category} · DEMO PROFIL`;
+          description = item.bio;
+          facts = [['Hudud', item.area], ['Platforma', `${item.platform} · namuna`], ['Obunachilar', `${item.followers} · demo qiymat`], ['Kontent joylari', item.places.join(', ')], ['Demo username', item.handle]];
+          backLink = 'bloggers.html#creators';
+          backLabel = 'Blogerlar ro‘yxatiga qaytish';
+          actionLabel = 'Hamkorlik uchun admin panel';
+        }
+      } else if (type === 'news') {
+        item = (window.DEMO_NEWS || []).find((entry) => entry.id === id);
+        if (item) {
+          const newsImages = [
+            'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=82',
+            'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=82',
+            'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=82'
+          ];
+          title = item.title;
+          image = item.image || newsImages[(window.DEMO_NEWS || []).indexOf(item) % newsImages.length];
+          eyebrow = `${item.categoryLabel || 'Yangilik'} · ${GCHelpers.formatDate(item.publishedAt)} · DEMO`;
+          description = item.content || item.excerpt;
+          facts = [['Muallif', item.author], ['Toifa', item.categoryLabel], ['Nashr sanasi', GCHelpers.formatDate(item.publishedAt)], ['Manba', 'Demo kontent']];
+          backLink = 'news.html#newsGrid';
+          backLabel = 'Yangiliklarga qaytish';
+          actionLabel = 'Admin panelga o‘tish';
+        }
+      }
+
+      if (!item) {
+        content.innerHTML = `<div class="empty-state"><h2>Ma’lumot topilmadi</h2><p class="text-secondary" style="margin:10px 0 18px">Bu e’lon mavjud emas yoki havola noto‘g‘ri.</p><a href="../index.html" class="btn btn-primary">Bosh sahifaga qaytish</a></div>`;
+        return;
+      }
+
+      document.title = `${title} — GUZOR CITY`;
+      content.innerHTML = `
+        <div class="market-breadcrumb"><a href="../index.html">Bosh sahifa</a><span>›</span><a href="${safe(backLink.split('?')[0].split('#')[0])}">${safe(backLabel)}</a><span>›</span><span>${safe(title)}</span></div>
+        <article class="listing-detail-card">
+          <div class="listing-detail-photo"><img src="${safe(image)}" alt="${safe(title)} uchun demo surat" /><span>DEMO · TASDIQLANMAGAN</span></div>
+          <div class="listing-detail-content">
+            <span class="market-eyebrow">${safe(eyebrow)}</span>
+            <h1>${safe(title)}</h1>
+            <p class="listing-detail-description">${safe(description)}</p>
+            <div class="listing-detail-facts">${facts.map(([label, value]) => `<div><span>${safe(label)}</span><strong>${safe(value)}</strong></div>`).join('')}</div>
+            <div class="listing-detail-actions"><a class="btn btn-ghost" href="${safe(backLink)}">← ${safe(backLabel)}</a><a class="btn btn-primary" href="../admin/">${safe(actionLabel)} →</a></div>
+            <p class="listing-detail-notice">Bu sahifadagi ma’lumotlar demo. Haqiqiy narx, manzil, profil va sotuvchi ma’lumotlarini tegishli manbadan tasdiqlang.</p>
+          </div>
+        </article>`;
+      document.querySelector('.mobile-menu-btn').innerHTML = GCHelpers.icon('menu', 22);
+    })();
+  </script>
+</body>
+</html>

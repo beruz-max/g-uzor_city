@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabinet — GUZOR CITY</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><div class="logo-icon">GC</div><span>GUZOR CITY</span></a>
+      <div class="header-actions">
+        <span class="text-sm" data-user-name></span>
+        <button class="btn btn-ghost btn-sm" data-logout>Chiqish</button>
+      </div>
+    </div>
+  </header>
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link active">Umumiy</a>
+        <a href="favorites.html" class="sidebar-link">Sevimlilar</a>
+        <a href="my-announcements.html" class="sidebar-link">E'lonlarim</a>
+        <a href="settings.html" class="sidebar-link">Sozlamalar</a>
+        <a href="../index.html" class="sidebar-link">← Sayt</a>
+      </nav>
+    </aside>
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h1>Xush kelibsiz, <span data-user-name>User</span></h1>
+        <span class="badge badge-info">DEMO hisob</span>
+      </div>
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-card-icon blue">♥</div>
+          <div>
+            <div class="stat-card-value" id="favCount">0</div>
+            <div class="stat-card-label">Sevimlilar</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon green">📋</div>
+          <div>
+            <div class="stat-card-value">0</div>
+            <div class="stat-card-label">E'lonlar</div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-card">
+        <div class="dashboard-card-header"><h3>Tezkor havolalar</h3></div>
+        <div class="dashboard-card-body flex gap-3" style="flex-wrap:wrap">
+          <a href="../pages/open-now.html" class="btn btn-secondary">Hozir ochiq</a>
+          <a href="../pages/businesses.html" class="btn btn-secondary">Bizneslar</a>
+          <a href="../pages/announcements.html" class="btn btn-secondary">E'lonlar</a>
+          <a href="../pages/map.html" class="btn btn-secondary">Xarita</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    if (!GCAuth.requireAuth()) {}
+    const u = GCAuth.getUser();
+    document.querySelectorAll('[data-user-name]').forEach((el) => el.textContent = u?.name || 'User');
+    document.querySelectorAll('[data-logout]').forEach((b) => b.addEventListener('click', () => GCAuth.logout()));
+    document.getElementById('favCount').textContent = GCStorage.getFavorites().length;
+  </script>
+</body>
+</html>

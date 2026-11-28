@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foydalanuvchilar — Admin</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>.admin-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:#0A0F1A;border-bottom:1px solid rgba(0,183,255,.12)}.admin-brand{font-weight:800}.admin-brand span{color:#00B7FF}</style>
+</head>
+<body class="admin-body">
+  <div class="admin-topbar">
+    <div class="admin-brand"><span>GUZOR</span> CITY · Admin</div>
+    <div class="flex gap-2"><a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a><button class="btn btn-secondary btn-sm" id="logoutBtn">Chiqish</button></div>
+  </div>
+  <div class="dashboard-layout admin-layout">
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="businesses.html" class="sidebar-link">🏢 Bizneslar</a>
+        <a href="news.html" class="sidebar-link">📰 Yangiliklar</a>
+        <a href="announcements.html" class="sidebar-link">📋 E'lonlar</a>
+        <a href="users.html" class="sidebar-link active">👥 Foydalanuvchilar</a>
+        <a href="activity.html" class="sidebar-link">📜 Faollik</a>
+      </nav>
+    </aside>
+    <div class="dashboard-content">
+      <div class="dashboard-header"><h1>Foydalanuvchilar</h1></div>
+      <div class="admin-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Ism</th><th>Email</th><th>Rol</th><th>Status</th><th>Sana</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/data/demo-businesses.js"></script>
+  <script src="../js/data/demo-news.js"></script>
+  <script src="../js/data/demo-announcements.js"></script>
+  <script src="../js/admin/admin-store.js"></script>
+  <script>
+    if(!GCAuth.requireAdmin())throw 0;
+    GCAdminStore.init();
+    document.getElementById('logoutBtn').onclick=()=>GCAuth.logout();
+    const tbody=document.getElementById('tbody');
+    GCAdminStore.getUsers().forEach(u=>{
+      tbody.innerHTML+=`<tr>
+        <td class="font-medium">${GCHelpers.escapeHtml(u.name)}</td>
+        <td>${GCHelpers.escapeHtml(u.email)}</td>
+        <td><span class="badge badge-info">${u.role}</span></td>
+        <td><span class="badge status-verified">${u.status}</span></td>
+        <td class="text-sm text-muted">${GCHelpers.formatDate(u.createdAt)}</td>
+      </tr>`;
+    });
+  </script>
+</body>
+</html>

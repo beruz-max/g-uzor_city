@@ -1,0 +1,10 @@
+{
+  "name": "GUZOR CITY",
+  "short_name": "GUZOR",
+  "description": "G'uzor tumanidagi raqamli shahar platformasi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080D18",
+  "theme_color": "#080D18",
+  "lang": "uz"
+}

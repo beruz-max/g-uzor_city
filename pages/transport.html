@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080D18" />
+  <meta name="description" content="G‘uzorda avtomobil sotib olish va ijaraga olish bo‘yicha demo e’lonlar katalogi." />
+  <title>Avtomobil sotuv va ijara — GUZOR CITY</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/marketplace.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="marketplace-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="GUZOR CITY bosh sahifa"><div class="logo-icon">GC</div><span>GUZOR CITY</span></a>
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="../index.html" class="nav-link">Bosh sahifa</a>
+        <a href="map.html" class="nav-link">Xarita</a>
+        <a href="local-market.html" class="nav-link">Bozorlar</a>
+        <a href="transport.html" class="nav-link active">Avto va ijara</a>
+        <a href="businesses.html" class="nav-link">Bizneslar</a>
+           <a href="bloggers.html" class="nav-link">Blogerlar</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../auth/login.html" class="btn btn-primary btn-sm">Kirish</a>
+        <button class="mobile-menu-btn" type="button" aria-label="Menyuni ochish"></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" aria-label="Mobil navigatsiya">
+    <a href="../index.html" class="nav-link">Bosh sahifa</a>
+    <a href="map.html" class="nav-link">Xarita</a>
+    <a href="local-market.html" class="nav-link">Bozorlar</a>
+    <a href="transport.html" class="nav-link active">Avto va ijara</a>
+    <a href="businesses.html" class="nav-link">Bizneslar</a>
+     <a href="bloggers.html" class="nav-link">Blogerlar</a>
+  </nav>
+
+  <main>
+    <section class="marketplace-hero">
+      <div class="container">
+        <div class="market-breadcrumb"><a href="../index.html">Bosh sahifa</a><span>›</span><a href="local-market.html">Mahalliy bozor</a><span>›</span><span>Avtomobillar</span></div>
+        <div class="market-hero-grid">
+          <div class="market-hero-copy">
+            <span class="market-eyebrow">GUZOR DRIVE · DEMO E’LONLAR</span>
+            <h1>Yo‘lingizga mos<br /><span>avtomobil toping.</span></h1>
+            <p>Sotuvdagi avtomobillarni narx bo‘yicha taqqoslang yoki kunlik ijara variantlarini ko‘ring. E’lon turi, ishlab chiqarilgan yil va uzatma bo‘yicha qidiring.</p>
+            <div class="market-hero-actions"><a href="#vehicles" class="btn btn-primary btn-lg">E’lonlarni ko‘rish <span aria-hidden="true">↓</span></a><a href="local-market.html" class="btn btn-secondary btn-lg">Bozor katalogi <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <aside class="market-hero-panel" aria-label="Avto e’lonlar qisqacha">
+            <div class="market-panel-head"><span>GUZOR DRIVE / LISTINGS</span><span>● DEMO</span></div>
+            <div class="market-panel-big">Sotib ol. <span style="color:var(--electric)">Ijaraga ol.</span></div>
+            <div class="market-panel-caption">Bir katalogda tanlash va solishtirish</div>
+            <div class="market-panel-lines">
+              <div class="market-panel-line"><span class="market-panel-icon">🔎</span><span><strong>Filtrlang</strong><small>Model, yil va e’lon turini tanlang</small></span></div>
+              <div class="market-panel-line"><span class="market-panel-icon">↕</span><span><strong>Narxni solishtiring</strong><small>Sotuv yoki kunlik ijara bo‘yicha</small></span></div>
+              <div class="market-panel-line"><span class="market-panel-icon">✓</span><span><strong>Tekshirib oling</strong><small>Hujjat va ijara shartlarini aniqlang</small></span></div>
+            </div>
+          </aside>
+        </div>
+        <div class="market-demo-note"><span aria-hidden="true">ⓘ</span><span><strong>Shaffof demo:</strong> bu sahifadagi avtomobillar, narxlar va texnik ma’lumotlar namuna, haqiqiy sotuv yoki ijara taklifi emas. Haqiqiy e’lon va sotuvchi kontakti ulanmagan; hech qanday oldindan to‘lov qilmang.</span></div>
+      </div>
+    </section>
+
+    <section class="market-section" id="vehicles">
+      <div class="container">
+        <div class="market-section-head">
+          <div><span class="market-eyebrow">Tanlang va taqqoslang</span><h2 style="margin-top:10px">Avtomobil e’lonlari</h2><p>Sotuv bo‘limi eng arzon demo narxlardan boshlanadi. Ijara narxlari kunlik ko‘rsatilgan va sotuv narxlari bilan bevosita taqqoslanmaydi.</p></div>
+          <span class="market-count" id="vehicleCount">0 ta demo e’lon</span>
+        </div>
+        <div class="vehicle-tabs" role="group" aria-label="E’lon turi">
+          <button type="button" class="vehicle-tab" data-vehicle-type="Barchasi">Barchasi</button>
+          <button type="button" class="vehicle-tab" data-vehicle-type="Sotuv">Sotuv</button>
+          <button type="button" class="vehicle-tab" data-vehicle-type="Ijara">Ijara</button>
+        </div>
+        <div class="vehicle-toolbar">
+          <label class="market-search"><span aria-hidden="true">⌕</span><input id="vehicleSearch" type="search" placeholder="Model, yil, uzatma turi..." autocomplete="off" /></label>
+          <select class="select" id="vehicleSort" aria-label="E’lonlarni tartiblash">
+            <option value="low">Arzonidan boshlab</option>
+            <option value="high">Qimmatidan boshlab</option>
+            <option value="year">Yangi ishlab chiqarilganlari</option>
+          </select>
+        </div>
+        <div class="vehicle-grid" id="vehicleGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="market-section">
+      <div class="container">
+        <div class="market-section-head"><div><span class="market-eyebrow">Xavfsiz xarid</span><h2 style="margin-top:10px">Kelishuvdan oldin tekshiring</h2><p>Platformadagi e’lonlardan tashqari, mashinani va barcha hujjatlarni mustaqil tekshirish muhim.</p></div></div>
+        <div class="product-grid">
+          <article class="product-card" data-aos><div class="product-icon">📄</div><span class="product-category">Sotuv</span><h3>Hujjat va egalik</h3><small>Ro‘yxat hujjatlari, egalik huquqi va jarimalar holatini rasmiy tartibda tekshiring.</small></article>
+          <article class="product-card" data-aos><div class="product-icon">🔧</div><span class="product-category">Texnik holat</span><h3>Mustaqil ko‘rik</h3><small>Avtomobilni ustaga ko‘rsating, kuzov va texnik qismlarni sinovdan o‘tkazing.</small></article>
+          <article class="product-card" data-aos><div class="product-icon">📝</div><span class="product-category">Ijara</span><h3>Shartlarni yozma kelishing</h3><small>Depozit, sug‘urta, masofa cheklovi va qaytarish vaqtini oldindan aniqlashtiring.</small></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© 2026 GUZOR CITY · Avto e’lonlar demo katalogi</span><a href="about.html">Loyiha haqida</a></div></footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/data/marketplace.js"></script>
+  <script src="../js/marketplace.js"></script>
+  <script>document.querySelector('.mobile-menu-btn').innerHTML = GCHelpers.icon('menu', 22);</script>
+</body>
+</html>

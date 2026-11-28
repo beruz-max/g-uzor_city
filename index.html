@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUZOR CITY — Your City. Your Life. Your GUZOR.</title>
+  <meta name="description" content="G'uzor tumanidagi raqamli shahar platformasi. Joylar, xizmatlar, bizneslar, yangiliklar va e'lonlar." />
+  <meta name="theme-color" content="#080D18" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader">
+    <div class="spinner"></div>
+    <div class="text-secondary text-sm">GUZOR CITY</div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">GC</div>
+        <span>GUZOR CITY</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="pages/map.html" class="nav-link" data-i18n="nav_map">Xarita</a>
+        <a href="pages/open-now.html" class="nav-link" data-i18n="nav_open_now">Hozir ochiq</a>
+        <a href="pages/businesses.html" class="nav-link" data-i18n="nav_businesses">Bizneslar</a>
+        <a href="pages/local-market.html" class="nav-link">Bozorlar</a>
+        <a href="pages/transport.html" class="nav-link">Avto</a>
+        <a href="pages/bloggers.html" class="nav-link">Blogerlar</a>
+        <a href="pages/news.html" class="nav-link" data-i18n="nav_news">Yangiliklar</a>
+        <a href="pages/announcements.html" class="nav-link" data-i18n="nav_announcements">E'lonlar</a>
+      </nav>
+
+      <div class="global-search-wrap">
+        <span class="global-search-icon" id="searchIcon"></span>
+        <input type="search" class="global-search-input" placeholder="Qidirish: market, dorixona..." data-i18n-placeholder="search_placeholder" autocomplete="off" />
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" type="button">
+            <span id="langIcon"></span>
+            <span class="lang-code">UZ</span>
+          </button>
+          <div class="lang-dropdown">
+            <button class="lang-option active" data-lang="uz">O'zbekcha</button>
+            <button class="lang-option" data-lang="ru">Русский</button>
+            <button class="lang-option" data-lang="en">English</button>
+          </div>
+        </div>
+
+        <div data-auth="guest" class="flex gap-2">
+          <a href="auth/login.html" class="btn btn-ghost btn-sm" data-i18n="login">Kirish</a>
+          <a href="auth/register.html" class="btn btn-primary btn-sm" data-i18n="register">Ro'yxatdan o'tish</a>
+        </div>
+
+        <div data-auth="user" class="user-menu hidden">
+          <div class="user-avatar user-menu-trigger">U</div>
+          <div class="user-dropdown">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border)">
+              <div class="font-semibold" data-user-name>User</div>
+              <div class="text-xs text-muted">Demo hisob</div>
+            </div>
+            <a href="account/index.html" data-i18n="dashboard">Kabinet</a>
+            <a href="account/favorites.html" data-i18n="favorites">Sevimlilar</a>
+            <a href="business-dashboard/index.html" data-i18n="business_dashboard">Biznes kabineti</a>
+            <div class="divider"></div>
+            <button type="button" data-logout data-i18n="logout">Chiqish</button>
+          </div>
+        </div>
+
+        <button class="mobile-menu-btn" type="button" aria-label="Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+    <a href="pages/map.html" class="nav-link" data-i18n="nav_map">Xarita</a>
+    <a href="pages/open-now.html" class="nav-link" data-i18n="nav_open_now">Hozir ochiq</a>
+    <a href="pages/businesses.html" class="nav-link" data-i18n="nav_businesses">Bizneslar</a>
+    <a href="pages/local-market.html" class="nav-link">Bozorlar</a>
+    <a href="pages/transport.html" class="nav-link">Avto sotuv va ijara</a>
+    <a href="pages/bloggers.html" class="nav-link">Blogerlar</a>
+    <a href="pages/news.html" class="nav-link" data-i18n="nav_news">Yangiliklar</a>
+    <a href="pages/announcements.html" class="nav-link" data-i18n="nav_announcements">E'lonlar</a>
+    <a href="pages/jobs.html" class="nav-link" data-i18n="nav_jobs">Ish o'rinlari</a>
+    <a href="pages/events.html" class="nav-link" data-i18n="nav_events">Tadbirlar</a>
+    <a href="pages/services.html" class="nav-link" data-i18n="nav_services">Xizmatlar</a>
+    <a href="pages/community.html" class="nav-link" data-i18n="nav_community">Jamiyat</a>
+    <a href="pages/food.html" class="nav-link">Ovqat</a>
+    <a href="pages/transport.html" class="nav-link">Transport</a>
+    <a href="pages/tourism.html" class="nav-link">Turizm</a>
+    <a href="pages/mahallas.html" class="nav-link">Mahallalar</a>
+    <a href="pages/statistics.html" class="nav-link">Statistika</a>
+  </div>
+
+  <main class="page-main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span>● DEMO</span>
+            <span>G'uzor tumani</span>
+          </div>
+          <h1 data-i18n="hero_title">Shaharingizni kashf eting</h1>
+          <p data-i18n="hero_subtitle">G'uzordagi barcha joylar, xizmatlar va imkoniyatlar — bir platformada.</p>
+          <div class="hero-actions">
+            <a href="pages/map.html" class="btn btn-primary btn-lg" data-i18n="hero_cta_map">Xaritani ochish</a>
+            <a href="pages/open-now.html" class="btn btn-secondary btn-lg" data-i18n="hero_cta_open">Hozir ochiq joylar</a>
+          </div>
+
+          <div class="stats-bar" data-aos>
+            <div class="stat-item">
+              <div class="stat-value" id="statBusinesses">0</div>
+              <div class="stat-label">Demo bizneslar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statOpen">0</div>
+              <div class="stat-label">Hozir ochiq</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statNews">0</div>
+              <div class="stat-label">Yangiliklar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statAnnouncements">0</div>
+              <div class="stat-label">E'lonlar</div>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-visual" aria-label="G'uzor City platformasi">
+          <div class="city-preview-card">
+            <div class="city-preview-top">
+              <div>
+                <span class="eyebrow">SHAHAR NAVIGATORI</span>
+                <h2>G'uzor <span>City</span></h2>
+              </div>
+              <span class="live-pill"><i></i> ONLINE</span>
+            </div>
+            <div class="city-map-art" aria-hidden="true">
+              <div class="map-road map-road-one"></div>
+              <div class="map-road map-road-two"></div>
+              <div class="map-road map-road-three"></div>
+              <span class="map-pin pin-one">✦</span>
+              <span class="map-pin pin-two">✦</span>
+              <span class="map-pin pin-three">✦</span>
+              <span class="map-center"><span></span></span>
+              <span class="map-label">G'UZOR MARKAZI</span>
+            </div>
+            <div class="city-preview-bottom">
+              <div><strong>Bir platformada</strong><span>Shahar hayoti, sizga yaqin</span></div>
+              <a href="pages/map.html" aria-label="Xaritani ko'rish">↗</a>
+            </div>
+          </div>
+          <div class="hero-float-card"><span class="float-icon">⌖</span><span><strong>Mahalliy joylar</strong><small>Oson toping, tez boring</small></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Open Now preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2><span class="icon" id="iconClock"></span> <span data-i18n="open_now">Hozir ochiq</span></h2>
+          <a href="pages/open-now.html" class="btn btn-ghost btn-sm" data-i18n="view_all">Barchasini ko'rish →</a>
+        </div>
+        <div class="open-now-grid" id="openNowPreview"></div>
+      </div>
+    </section>
+
+    <!-- Popular businesses -->
+    <section class="section" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-title">
+          <h2 data-i18n="popular_places">Mashhur joylar</h2>
+          <a href="pages/businesses.html" class="btn btn-ghost btn-sm" data-i18n="view_all">Barchasini ko'rish →</a>
+        </div>
+        <div class="grid grid-3" id="popularBusinesses"></div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2 data-i18n="latest_news">So'nggi yangiliklar</h2>
+          <a href="pages/news.html" class="btn btn-ghost btn-sm" data-i18n="view_all">Barchasini ko'rish →</a>
+        </div>
+        <div class="grid grid-3" id="latestNews"></div>
+      </div>
+    </section>
+
+    <!-- Categories quick links -->
+    <section class="section" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-title">
+          <h2>Kategoriyalar</h2>
+        </div>
+        <div class="category-chips" id="categoryChips"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="card card-glass" style="padding:48px;text-align:center;background:linear-gradient(135deg,rgba(37,131,255,0.12),rgba(0,183,255,0.06))">
+          <h2 style="margin-bottom:12px">Biznesingizni qo'shing</h2>
+          <p class="text-secondary" style="margin-bottom:24px;max-width:480px;margin-left:auto;margin-right:auto">
+            G'uzordagi tadbirkorlar uchun bepul katalog. Demo rejimda biznes kabinetini sinab ko'ring.
+          </p>
+          <a href="auth/register.html" class="btn btn-primary btn-lg">Ro'yxatdan o'tish</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">GC</div>
+            <span>GUZOR CITY</span>
+          </a>
+          <p data-i18n="footer_about">G'uzor tumanidagi raqamli shahar platformasi. Demo versiya.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platforma</h4>
+          <a href="pages/map.html">Xarita</a>
+          <a href="pages/open-now.html">Hozir ochiq</a>
+          <a href="pages/businesses.html">Bizneslar</a>
+          <a href="pages/local-market.html">Bozorlar va savdo</a>
+          <a href="pages/transport.html">Avto sotuv va ijara</a>
+          <a href="pages/statistics.html">Statistika</a>
+        </div>
+        <div class="footer-col">
+          <h4>Jamiyat</h4>
+          <a href="pages/news.html">Yangiliklar</a>
+          <a href="pages/announcements.html">E'lonlar</a>
+          <a href="pages/jobs.html">Ish o'rinlari</a>
+          <a href="pages/community.html">Murojaatlar</a>
+          <a href="pages/bloggers.html">Mahalliy blogerlar</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ma'lumot</h4>
+          <a href="pages/about.html">Biz haqimizda</a>
+          <a href="pages/contact.html">Aloqa</a>
+          <a href="pages/privacy.html">Maxfiylik</a>
+          <a href="pages/terms.html">Foydalanish shartlari</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_rights">© 2026 GUZOR CITY. Demo loyiha.</span>
+        <span class="text-xs">Demo · Ma'lumotlar haqiqiy emas</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/open-now.js"></script>
+  <script src="js/data/demo-businesses.js"></script>
+  <script src="js/data/demo-news.js"></script>
+  <script src="js/data/demo-announcements.js"></script>
+  <script src="js/data/demo-locations.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('searchIcon').innerHTML = GCHelpers.icon('search', 18);
+    document.getElementById('langIcon').innerHTML = GCHelpers.icon('globe', 16);
+    document.getElementById('iconClock').innerHTML = GCHelpers.icon('clock', 22);
+    document.querySelector('.mobile-menu-btn').innerHTML = GCHelpers.icon('menu', 22);
+
+    // Stats
+    const businesses = window.DEMO_BUSINESSES || [];
+    const openList = GCOpenNow.filterOpenNow(businesses);
+    document.getElementById('statBusinesses').textContent = businesses.length;
+    document.getElementById('statOpen').textContent = openList.length;
+    document.getElementById('statNews').textContent = (window.DEMO_NEWS || []).length;
+    document.getElementById('statAnnouncements').textContent = (window.DEMO_ANNOUNCEMENTS || []).length;
+
+    // Open now preview
+    const openPreview = document.getElementById('openNowPreview');
+    openList.slice(0, 4).forEach((b) => {
+      openPreview.innerHTML += GCApp.renderBusinessCard(b, '');
+    });
+    if (openList.length === 0) {
+      openPreview.innerHTML = '<div class="empty-state text-secondary">Hozir ochiq demo joylar topilmadi (vaqt zonasi: Asia/Tashkent)</div>';
+    }
+
+    // Popular
+    const popular = [...businesses].sort((a, b) => b.rating - a.rating).slice(0, 6);
+    const popEl = document.getElementById('popularBusinesses');
+    popular.forEach((b) => { popEl.innerHTML += GCApp.renderBusinessCard(b, ''); });
+
+    // News
+    const newsEl = document.getElementById('latestNews');
+    const newsImages = [
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80'
+    ];
+    (window.DEMO_NEWS || []).forEach((n, index) => {
+      const newsDetailUrl = `pages/listing-details.html?type=news&id=${encodeURIComponent(n.id)}`;
+      newsEl.innerHTML += `
+        <article class="card news-card hover-lift" data-aos>
+          <div class="news-card-image">
+            <a class="news-image-link image-detail-link" href="${newsDetailUrl}" aria-label="${GCHelpers.escapeHtml(n.title)} tafsilotlarini ko‘rish">
+              <img src="${GCHelpers.escapeHtml(n.image || newsImages[index % newsImages.length])}" alt="${GCHelpers.escapeHtml(n.title)} uchun namunaviy surat" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+              <span class="image-open-hint">Maqolani ko‘rish ↗</span>
+            </a>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-category">${GCHelpers.escapeHtml(n.categoryLabel)}</div>
+            <h3 class="news-card-title"><a href="${newsDetailUrl}">${GCHelpers.escapeHtml(n.title)}</a></h3>
+            <p class="text-sm text-secondary line-clamp-2">${GCHelpers.escapeHtml(n.excerpt)}</p>
+            <div class="news-card-meta">${GCHelpers.formatDate(n.publishedAt)} · DEMO</div>
+          </div>
+        </article>`;
+    });
+
+    // Categories
+    const chips = document.getElementById('categoryChips');
+    (window.DEMO_CATEGORIES || []).forEach((c) => {
+      chips.innerHTML += `<a href="pages/businesses.html?category=${c.id}" class="chip">${GCHelpers.escapeHtml(c.label)}</a>`;
+    });
+  </script>
+</body>
+</html>

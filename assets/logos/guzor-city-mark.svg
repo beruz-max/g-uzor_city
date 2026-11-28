@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="8" x2="83" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07172F"/>
+      <stop offset="1" stop-color="#041022"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="15" y1="49" x2="82" y2="49" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55F3FF"/>
+      <stop offset=".55" stop-color="#00A5FF"/>
+      <stop offset="1" stop-color="#477BFF"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="90" height="90" rx="25" fill="url(#bg)" stroke="#2A9BFF" stroke-opacity=".58" stroke-width="2"/>
+  <rect x="8" y="8" width="80" height="80" rx="20" stroke="#6CEBFF" stroke-opacity=".12"/>
+  <path d="M61 29.5A25 25 0 1 0 66 64" stroke="url(#neon)" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M59 57h16v16H59z" fill="#07172F"/>
+  <path d="M61 69V59h12v10M65 59v10M69 59v10" stroke="#72EFFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M71 23c0-6.1 4.9-11 11-11s11 4.9 11 11c0 8.3-11 19.2-11 19.2S71 31.3 71 23Z" fill="url(#neon)" stroke="#D4FBFF" stroke-width="1.5" transform="translate(-5 1) scale(.86)"/>
+  <circle cx="77.3" cy="21.2" r="3.5" fill="#061327" stroke="#C8F9FF" stroke-width="1.4"/>
+  <path d="M15 76h66" stroke="#168DFF" stroke-opacity=".48" stroke-width="1.5"/>
+  <path d="M18 73h7v-8h5v8h5V61h5v12h5V66h5v7" stroke="#39DFFF" stroke-width="2" stroke-linejoin="round" opacity=".8"/>
+  <circle cx="20" cy="20" r="1.3" fill="#B8F7FF"/>
+  <circle cx="75" cy="76" r="1.3" fill="#B8F7FF"/>
+</svg>

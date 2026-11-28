@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biznes — GUZOR CITY</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><div class="logo-icon">GC</div><span>GUZOR CITY</span></a>
+      <nav class="main-nav">
+        <a href="../index.html" class="nav-link">Bosh sahifa</a>
+        <a href="businesses.html" class="nav-link">Bizneslar</a>
+        <a href="map.html" class="nav-link">Xarita</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../auth/login.html" class="btn btn-primary btn-sm">Kirish</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="section">
+      <div class="container" id="content">
+        <div class="empty-state">Yuklanmoqda...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/helpers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/open-now.js"></script>
+  <script src="../js/data/demo-businesses.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const id = GCHelpers.getQuery('id');
+    const b = (window.DEMO_BUSINESSES || []).find((x) => x.id === id);
+    const content = document.getElementById('content');
+
+    if (!b) {
+      content.innerHTML = `<div class="empty-state"><h2>Biznes topilmadi</h2><a href="businesses.html" class="btn btn-primary" style="margin-top:16px">Katalogga qaytish</a></div>`;
+    } else {
+      document.title = b.name + ' — GUZOR CITY';
+      const hoursHtml = GCOpenNow.formatHours(b).split('\n').map((l) => `<div class="text-sm">${GCHelpers.escapeHtml(l)}</div>`).join('');
+      content.innerHTML = `
+        <div class="flex gap-4" style="flex-wrap:wrap;margin-bottom:24px">
+          <a href="businesses.html" class="btn btn-ghost btn-sm">← Katalog</a>
+          <span class="badge badge-warning">DEMO · UNVERIFIED</span>
+          ${GCOpenNow.renderBadge(b)}
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+          <div>
+            <div class="card" style="aspect-ratio:16/9;margin-bottom:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#111D31,#1A2740);font-size:3rem;color:#5A6B85">
+              ${b.categoryLabel ? b.categoryLabel.charAt(0) : 'B'}
+            </div>
+            <h1 style="margin-bottom:8px">${GCHelpers.escapeHtml(b.name)}</h1>
+            <div class="text-secondary" style="margin-bottom:12px">${GCHelpers.escapeHtml(b.categoryLabel || '')} · ${GCHelpers.escapeHtml(b.mahalla || '')}</div>
+            ${b.rating > 0 ? `<div style="margin-bottom:16px">${GCHelpers.renderStars(b.rating)} (${b.reviewCount} sharh)</div>` : ''}
+            <p class="text-secondary" style="margin-bottom:20px">${GCHelpers.escapeHtml(b.description || '')}</p>
+            <div class="flex gap-3" style="flex-wrap:wrap;margin-bottom:24px">
+              ${b.phone ? `<a href="tel:${b.phone}" class="btn btn-primary">${GCHelpers.icon('phone',16)} Qo'ng'iroq</a>` : ''}
+              <a href="https://www.openstreetmap.org/directions?to=${b.latitude}%2C${b.longitude}" target="_blank" rel="noopener" class="btn btn-secondary">${GCHelpers.icon('map',16)} Yo'nalish</a>
+              <button class="btn btn-ghost" onclick="GCApp.toggleFav('${b.id}', this)">${GCStorage.isFavorite(b.id) ? '♥' : '♡'} Sevimli</button>
+            </div>
+            <div class="card" style="padding:20px">
+              <h3 style="margin-bottom:12px">Ish vaqti</h3>
+              ${hoursHtml}
+              <div class="text-xs text-muted" style="margin-top:12px">Oxirgi yangilanish: ${GCHelpers.formatDate(b.lastUpdatedAt)} · Manba: DEMO</div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="padding:20px;margin-bottom:20px">
+              <h3 style="margin-bottom:12px">Manzil</h3>
+              <p class="text-secondary text-sm">${GCHelpers.escapeHtml(b.address || '')}</p>
+              ${b.phone ? `<p class="text-sm" style="margin-top:8px">${GCHelpers.escapeHtml(b.phone)}</p>` : ''}
+            </div>
+            <div id="detailMap" class="map-container" style="height:320px"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:32px;padding:20px;border-color:var(--warning)">
+          <strong class="text-warning">Diqqat:</strong>
+          <span class="text-secondary text-sm"> Bu demo yozuv. Haqiqiy G'uzor biznesi emas. verificationStatus: UNVERIFIED, sourceType: DEMO.</span>
+        </div>
+      `;
+      if (b.latitude && b.longitude) {
+        setTimeout(() => {
+          GCMap.init('detailMap', { center: [b.latitude, b.longitude], zoom: 15 });
+          GCMap.addBusinessMarkers([b]);
+        }, 100);
+      }
+    }
+  </script>
+</body>
+</html>
